@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G33KY Dragon | Bots, Tools &amp; Unhinged Internet Things</title>
+<meta name="description" content="Everything BabyyBat &amp; G33KY have built: Discord bots, tarot and oracle decks, webcomics, card tools and more.">
+<meta property="og:title" content="G33KY Dragon">
+<meta property="og:description" content="Bots, tools &amp; unhinged little internet things by BabyyBat &amp; G33KY.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ad0rkableg33k.github.io/G33KY-Dragon/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07040a; --card:#130a18; --card2:#1b0e22;
+  --pink:#ff00c8; --hot:#ff4fd8; --violet:#8a2be2;
+  --text:#f7e8f5; --muted:#b58fae; --line:rgba(255,0,200,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text); font-family:'Space Mono',ui-monospace,Menlo,Consolas,monospace;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% -5%, rgba(255,0,200,.28), transparent 70%),
+    radial-gradient(circle at 12% 30%, rgba(138,43,226,.14), transparent 40%),
+    radial-gradient(circle at 88% 65%, rgba(255,0,200,.10), transparent 40%),
+    var(--bg);
+  background-attachment:fixed; min-height:100vh;
+}
+/* twinkly stars, pure CSS */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.7;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #ff9be9, transparent),
+    radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #ff4fd8, transparent),
+    radial-gradient(1px 1px at 230px 170px, #fff, transparent),
+    radial-gradient(2px 2px at 300px 90px, #c77dff, transparent);
+  background-size:340px 210px; animation:twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.35}to{opacity:.85}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}.card{transition:none!important}}
+.wrap{position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:28px 18px 60px}
+
+header{text-align:center; padding:10px 0 6px}
+.logo{width:min(300px,70vw); height:auto; filter:drop-shadow(0 0 22px rgba(255,0,200,.55))}
+h1{font-family:'Pirata One','Times New Roman',serif; font-weight:400; font-size:clamp(34px,7vw,58px);
+   letter-spacing:2px; margin:8px 0 4px; color:var(--hot); text-shadow:0 0 18px rgba(255,0,200,.6)}
+.tag{margin:0 auto; max-width:560px; color:var(--muted); font-size:14px; line-height:1.6}
+.tag b{color:var(--text); font-weight:700}
+
+.controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin:26px 0 22px}
+.pills{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.pill{font:inherit; font-size:13px; color:var(--text); background:transparent; border:1px solid var(--line);
+  border-radius:999px; padding:7px 14px; cursor:pointer; transition:.15s}
+.pill:hover{border-color:var(--pink); box-shadow:0 0 12px rgba(255,0,200,.35)}
+.pill[aria-pressed="true"]{background:var(--pink); color:#12000f; border-color:var(--pink); font-weight:700}
+.pill small{opacity:.75; margin-left:4px}
+.search{font:inherit; font-size:13px; color:var(--text); background:var(--card); border:1px solid var(--line);
+  border-radius:999px; padding:8px 16px; width:min(260px,100%); outline:none}
+.search:focus{border-color:var(--pink); box-shadow:0 0 12px rgba(255,0,200,.35)}
+.search::placeholder{color:var(--muted)}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:14px;
+  padding:18px; display:flex; flex-direction:column; transition:transform .18s, box-shadow .18s, border-color .18s}
+.card:hover{transform:translateY(-4px); border-color:var(--pink); box-shadow:0 8px 28px rgba(255,0,200,.22)}
+.top{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+.icon{font-size:30px; line-height:1; width:46px; height:46px; display:grid; place-items:center; flex:none;
+  background:rgba(255,0,200,.12); border:1px solid var(--line); border-radius:12px}
+.card h2{font-family:'Pirata One','Times New Roman',serif; font-weight:400; font-size:25px; line-height:1.1; margin:0; color:var(--hot)}
+.cat{font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted)}
+.desc{font-size:13px; line-height:1.6; color:var(--text); opacity:.92; margin:0 0 12px; flex:1}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px}
+.tags span{font-size:11px; color:var(--hot); border:1px solid rgba(255,79,216,.3); border-radius:6px; padding:2px 7px}
+.btns{display:flex; flex-wrap:wrap; gap:8px}
+.btn{font-size:13px; font-weight:700; text-decoration:none; padding:8px 14px; border-radius:8px; border:1px solid var(--pink); transition:.15s}
+.btn.main{background:var(--pink); color:#12000f}
+.btn.main:hover{background:var(--hot); box-shadow:0 0 14px rgba(255,0,200,.6)}
+.btn.alt{color:var(--hot); background:transparent}
+.btn.alt:hover{background:rgba(255,0,200,.14)}
+.btn:focus-visible,.pill:focus-visible{outline:2px solid #fff; outline-offset:2px}
+.empty{text-align:center; color:var(--muted); padding:40px 0; display:none}
+
+footer{margin-top:46px; text-align:center; color:var(--muted); font-size:12px; line-height:1.9}
+footer a{color:var(--hot); text-decoration:none}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="assets/g33ky-dragon.png" alt="G33KY Dragon logo: a hot pink dragon wearing black glasses">
+    <h1>The Hoard</h1>
+    <p class="tag">Bots, tools &amp; unhinged little internet things, all built by <b>BabyyBat &amp; G33KY</b>. Poke around.</p>
+  </header>
+
+  <div class="controls">
+    <div class="pills" id="pills" role="group" aria-label="Filter by category"></div>
+    <input class="search" id="q" type="search" placeholder="search the hoard..." aria-label="Search projects">
+  </div>
+
+  <main>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">Nothing in the hoard matches that. Try a different word.</p>
+  </main>
+
+  <footer>
+    <div>Built by <b>BabyyBat &amp; G33KY</b></div>
+    <div><a href="https://github.com/ad0rkableg33k" target="_blank" rel="noopener">GitHub</a> &middot;
+         <a href="https://www.youtube.com/@ad0rkableg33k" target="_blank" rel="noopener">YouTube</a></div>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   ADD A NEW PROJECT: copy one block below, paste it in the list,
+   change the words, save. That's the whole job. Nothing else to edit.
+   cat must be one of the keys in CATS.
+   site = live page   repo = GitHub page   extra = optional 3rd button
+   ============================================================ */
+const GH = 'https://github.com/ad0rkableg33k/';
+const PG = 'https://ad0rkableg33k.github.io/';
+
+const CATS = {
+  discord:  'Discord',
+  creative: 'Art & Media',
+  tools:    'Tools & Toys'
+};
+
+const PROJECTS = [
+  { name:'HIGH-SPEED CONNECTION', icon:'⚡', cat:'discord',
+    desc:'A Discord community bot with camera policy, VC passwords, temp roles, sticky posts, channel index, jail, neko pics and a web dashboard. Set up per server, no code edits.',
+    tags:['bot','dashboard','moderation'], site:PG+'HIGH-SPEED-CONNECTION/', repo:GH+'HIGH-SPEED-CONNECTION' },
+
+  { name:'DiscordThemes', icon:'🦇', cat:'discord',
+    desc:'Gothic-punk Equicord themes in pink, neon green and blood red, with bats, dragons and witches.',
+    tags:['themes','equicord'], site:PG+'DiscordThemes/', repo:GH+'DiscordThemes' },
+
+  { name:'Nightwood Oracle', icon:'🔮', cat:'creative',
+    desc:'Unsolicited Deck Pics: free online oracle and tarot readings across four original decks, with daily horoscopes.',
+    tags:['tarot','oracle','original art'], site:PG+'Nightwood-Oracle/', repo:GH+'Nightwood-Oracle' },
+
+  { name:'Reality is Buffering', icon:'📺', cat:'creative',
+    desc:'A webcomic by BabyyBat & G33KY. Read the latest issue and meet the cast.',
+    tags:['webcomic','original art'], site:PG+'realityisbuffering/', repo:GH+'realityisbuffering' },
+
+  { name:'SickWorld TV Studio', icon:'🎙️', cat:'creative',
+    desc:'A custom podcast recording studio page with a horror-metal overlay, built on Jitsi.',
+    tags:['podcast','video','studio'], site:PG+'SickWorldTV/', repo:GH+'SickWorldTV' },
+
+  { name:'Fancy Font Generator', icon:'🔤', cat:'tools',
+    desc:'Over 100 fancy text styles. Type once, click a card, and it copies.',
+    tags:['text','generator'], site:PG+'FontGenerator.html/', repo:GH+'FontGenerator.html' },
+
+  { name:'Face Mask Filter', icon:'🎭', cat:'tools',
+    desc:'A webcam face-tracking filter with face paint and masks. Drag in your own PNG art to swap the look.',
+    tags:['webcam','face tracking'], site:PG+'Webcam-Filter/', repo:GH+'Webcam-Filter' },
+
+  { name:'Card Photo Studio', icon:'🎴', cat:'tools',
+    desc:'Load a card, pick a finish like holographic or prismatic, draw where the foil shines, then capture or embed it.',
+    tags:['cards','holo','embed'], site:PG+'card-photo-studio/', repo:GH+'card-photo-studio' },
+
+  { name:'Card Vault', icon:'🃏', cat:'tools',
+    desc:'AI sports card cataloger. Upload photos, get an editable table with price-lookup links, export to CSV or Excel. Free with a Gemini key.',
+    tags:['cards','AI','spreadsheet'], site:PG+'card-vault/', repo:GH+'card-vault' },
+
+  { name:'Vicious Logic', icon:'🎛️', cat:'tools',
+    desc:'A free FX chain generator plugin for Mac. Press a button, get a chain. Lock what you love, reroll what you hate.',
+    tags:['plugin','music','mac'], site:PG+'Vicious-Logic/', repo:GH+'Vicious-Logic',
+    extra:{ label:'Download', url:GH+'Vicious-Logic/releases/latest/download/ViciousLogic-mac.zip' } },
+
+  { name:'Site Questionnaires', icon:'📝', cat:'tools',
+    desc:'Intake forms for planning a new website. Pick a business type and answer a few questions.',
+    tags:['forms','web design'], site:PG+'friend-site-questionnaires/', repo:GH+'friend-site-questionnaires' }
+];
+
+/* ---------- nothing below needs editing ---------- */
+const grid = document.getElementById('grid');
+const pills = document.getElementById('pills');
+const q = document.getElementById('q');
+const empty = document.getElementById('empty');
+let active = 'all';
+
+function el(tag, cls, text){
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function link(label, url, cls){
+  const a = el('a', 'btn ' + cls, label);
+  a.href = url; a.target = '_blank'; a.rel = 'noopener';
+  return a;
+}
+function card(p){
+  const c = el('article', 'card');
+  const top = el('div', 'top');
+  top.appendChild(el('div', 'icon', p.icon));
+  const head = el('div');
+  head.appendChild(el('h2', null, p.name));
+  head.appendChild(el('div', 'cat', CATS[p.cat] || p.cat));
+  top.appendChild(head);
+  c.appendChild(top);
+  c.appendChild(el('p', 'desc', p.desc));
+  const tags = el('div', 'tags');
+  (p.tags || []).forEach(t => tags.appendChild(el('span', null, t)));
+  c.appendChild(tags);
+  const btns = el('div', 'btns');
+  if (p.site)  btns.appendChild(link('Open', p.site, 'main'));
+  if (p.extra) btns.appendChild(link(p.extra.label, p.extra.url, 'main'));
+  if (p.repo)  btns.appendChild(link('Code', p.repo, 'alt'));
+  c.appendChild(btns);
+  return c;
+}
+function render(){
+  const term = q.value.trim().toLowerCase();
+  grid.textContent = '';
+  let shown = 0;
+  PROJECTS.forEach(p => {
+    if (active !== 'all' && p.cat !== active) return;
+    const hay = [p.name, p.desc, (CATS[p.cat]||''), (p.tags||[]).join(' ')].join(' ').toLowerCase();
+    if (term && !hay.includes(term)) return;
+    grid.appendChild(card(p)); shown++;
+  });
+  empty.style.display = shown ? 'none' : 'block';
+}
+function buildPills(){
+  const mk = (key, label, count) => {
+    const b = el('button', 'pill'); b.type = 'button';
+    b.setAttribute('aria-pressed', String(key === active));
+    b.appendChild(document.createTextNode(label));
+    b.appendChild(el('small', null, String(count)));
+    b.addEventListener('click', () => {
+      active = key;
+      pills.querySelectorAll('.pill').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      render();
+    });
+    pills.appendChild(b);
+  };
+  mk('all', 'All', PROJECTS.length);
+  Object.keys(CATS).forEach(k => mk(k, CATS[k], PROJECTS.filter(p => p.cat === k).length));
+}
+q.addEventListener('input', render);
+buildPills();
+render();
+</script>
+</body>
+</html>
